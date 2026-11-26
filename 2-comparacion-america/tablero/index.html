@@ -1,0 +1,223 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.cm{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.cm [hidden]{display:none!important}
+.cm-h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.cm-lead{font-size:var(--cds-font-size-body);margin:var(--cds-gap-xs) 0 0;max-width:72ch;line-height:1.5}
+.cm-src{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 0;line-height:1.5}
+.cm a{color:inherit}
+.cm-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.cm-aviso{font-size:var(--cds-font-size-caption);line-height:1.5;border-left:3px solid var(--color-warn);padding:var(--cds-pad-sm) var(--cds-pad-md);background:var(--color-panel);border-radius:var(--cds-radius);margin:0;max-width:90ch}
+.cm-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.cm-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-sm);line-height:1.45}
+.cm-ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--cds-gap-md);align-items:start}
+.cm-f{display:flex;flex-direction:column;gap:var(--cds-gap-xs);min-width:0}
+.cm-lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.cm-help{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.4}
+.cm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cm-chip{position:relative;cursor:pointer}
+.cm-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.cm-chip span{display:inline-block;padding:8px 12px;border:1px solid var(--color-border-line);border-radius:999px;font-size:var(--cds-font-size-caption);line-height:1.3;background:var(--color-bg);user-select:none}
+.cm-chip input:checked+span{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.cm-chip input:focus-visible+span{outline:2px solid var(--color-fg);outline-offset:2px}
+.cm-chip input:disabled+span{opacity:.4;cursor:not-allowed}
+.cm-f .dash-select{min-height:34px}
+.cm-ms>summary{list-style:none;cursor:pointer;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:8px 28px 8px 10px;background:var(--color-bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.cm-ms>summary::-webkit-details-marker{display:none}
+.cm-ms>summary::after{content:"▾";position:absolute;right:10px;color:var(--color-fg-muted)}
+.cm-ms[open]>summary::after{content:"▴"}
+.cm-pop{margin-top:4px;background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);max-height:264px;overflow:auto;padding:var(--cds-pad-sm);display:flex;flex-direction:column;gap:2px}
+.cm-opt{display:flex;gap:10px;align-items:center;padding:8px 6px;border-radius:4px;cursor:pointer}
+.cm-opt:hover{background:var(--color-panel)}
+.cm-more{margin-top:var(--cds-gap-md);border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-md)}
+.cm-more>summary{cursor:pointer;font-weight:var(--cds-font-weight-medium);padding:4px 0}
+.cm-more>.cm-ctrls{margin-top:var(--cds-gap-md)}
+.cm-bar{display:flex;justify-content:flex-end;margin-top:var(--cds-gap-md)}
+.cm-btn{font:inherit;font-size:var(--cds-font-size-caption);line-height:1.3;border:1px solid var(--color-fg);background:var(--color-fg);color:var(--color-bg);border-radius:999px;padding:8px 12px;cursor:pointer}
+.cm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--cds-gap-md)}
+.cm-kpi{padding:var(--cds-pad-md)}
+.cm-num{font-family:var(--font-anthropic-serif);font-weight:400;font-size:1.8rem;font-variant-numeric:tabular-nums;line-height:1.1;display:block;margin:4px 0}
+.cm-k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.35;display:block}
+.cm-kt{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.cm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--cds-gap-md);align-items:start}
+.cm-wide{grid-column:1/-1}
+.cm-chart{position:relative;min-height:120px;width:100%}
+.cm-chart svg{display:block;overflow:visible}
+.cm-chart text{font-size:11px;fill:var(--cds-text-secondary);font-family:var(--font-anthropic-sans)}
+.cm-chart .cm-val{fill:var(--color-fg);font-variant-numeric:tabular-nums}
+.cm-chart .cm-ar{fill:var(--color-fg);font-weight:600}
+.cm-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 8px;font-size:12px;color:var(--color-fg);white-space:nowrap;z-index:10}
+.cm-msg{color:var(--color-fg-muted);padding:var(--cds-pad-md) 0}
+.cm-legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
+.cm-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.cm-tw{overflow-x:auto}
+.cm-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.cm-table th,.cm-table td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.cm-table th:first-child,.cm-table td:first-child{text-align:left;position:sticky;left:0;background:var(--color-panel)}
+.cm-table th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);white-space:normal;vertical-align:bottom;min-width:76px}
+.cm-notes summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.cm-notes li{margin:8px 0;line-height:1.5}
+</style>
+
+<div class="cm">
+  <header id="encabezado">
+    <h1 class="cm-h1">Siniestralidad con camiones: Argentina frente a América</h1>
+    <p class="cm-lead" id="resumen-texto"><span data-frase="menos mas igual solo">En <span data-draw="t_anio">—</span>, en Argentina: <b data-draw="t_valor" data-source="resumen" data-field="valor_argentina" data-row="0">—</b> <span data-draw="t_unidad">—</span>.</span> <span data-frase="menos" hidden>Es <b><span data-draw="t_dif" data-source="resumen" data-field="diferencia_pct" data-row="0">—</span>% menos</b> que <span data-draw="t_ref">—</span> (<span data-draw="t_mediana" data-source="resumen" data-field="mediana" data-row="0">—</span>).</span><span data-frase="mas" hidden>Es <b><span data-draw="t_dif" data-source="resumen" data-field="diferencia_pct" data-row="0">—</span>% más</b> que <span data-draw="t_ref">—</span> (<span data-draw="t_mediana" data-source="resumen" data-field="mediana" data-row="0">—</span>).</span><span data-frase="igual" hidden>Es casi lo mismo que <span data-draw="t_ref">—</span> (<span data-draw="t_mediana" data-source="resumen" data-field="mediana" data-row="0">—</span>).</span> <span data-frase="menos mas igual" hidden>De los <span data-draw="t_n" data-source="resumen" data-field="paises" data-row="0">—</span> países con datos comparables, hay <span data-draw="t_altos" data-source="resumen" data-field="paises_mas_altos" data-row="0">—</span> con un valor más alto que Argentina y <span data-draw="t_bajos" data-source="resumen" data-field="paises_mas_bajos" data-row="0">—</span> con uno más bajo.</span><span data-frase="sinarg" hidden>Argentina no tiene dato para esta selección. Agregala en «Países», elegí otro año o volvé a la vista inicial para compararla.</span></p>
+    <p class="cm-src">Fuente: certificados de defunción de cada país, reunidos por la <a href="https://www.who.int/data/data-collection-tools/who-mortality-database" target="_blank" rel="noopener">Organización Mundial de la Salud</a>, y población del <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener">Banco Mundial</a>. 20 países de América, 2008–2023.</p>
+  </header>
+
+  <section class="cm-kpis" id="indicadores" aria-label="Indicadores">
+    <div class="cm-card cm-kpi" id="kpi-arg"><span class="cm-k cm-kt">Argentina, <span data-draw="k_anio">—</span></span><span class="cm-num" data-draw="k_valor" data-source="resumen" data-field="valor_argentina" data-row="0">—</span><span class="cm-k" data-draw="k_unidad">—</span></div>
+    <div class="cm-card cm-kpi" id="kpi-mediana"><span class="cm-k cm-kt" data-draw="k_ref">—</span><span class="cm-num" data-draw="k_mediana" data-source="resumen" data-field="mediana" data-row="0">—</span><span class="cm-k">la mitad de los países está por encima y la mitad por debajo</span></div>
+    <div class="cm-card cm-kpi" id="kpi-dif"><span class="cm-k cm-kt">Argentina frente a ese valor</span><span class="cm-num" data-draw="k_dif">—</span><span class="cm-k" data-draw="k_dif_sub">—</span></div>
+    <div class="cm-card cm-kpi" id="kpi-puesto"><span class="cm-k cm-kt">Puesto de Argentina</span><span class="cm-num"><span data-draw="k_puesto" data-source="resumen" data-field="puesto_argentina" data-row="0">—</span> <span class="cm-k" style="display:inline">de <span data-draw="k_n" data-source="resumen" data-field="paises" data-row="0">—</span></span></span><span class="cm-k">1 = el país con el valor más alto</span></div>
+  </section>
+
+  <p class="cm-aviso" id="aviso"><b>Para leer bien esta comparación.</b> Es por habitante, no por kilómetro recorrido ni por camión: un país que mueve más carga por ruta tiene más muertes aunque sus camiones no sean más peligrosos. Son estimaciones a partir de certificados de defunción: diferencias de pocos puntos no alcanzan para decir que un país está mejor que otro. Y se dice «camiones u ómnibus» porque la clasificación internacional no los separa cuando son el vehículo contra el que chocó la víctima.</p>
+
+  <p class="cm-aviso" id="aviso-sin-estimar" hidden><b>Ojo: estás viendo solo los casos anotados.</b> Así, los países que casi nunca anotan contra qué chocó la víctima parecen más seguros de lo que son. Argentina lo anota bastante bien, por eso sube en el ranking. Para comparar países conviene volver a «Estimarlos».</p>
+
+  <section class="cm-card" id="controles" aria-label="Opciones de comparación">
+    <h2 class="cm-h2">Qué querés comparar</h2>
+    <div class="cm-ctrls">
+      <div class="cm-f">
+        <span class="cm-lab">Qué muertes se cuentan</span>
+        <div class="cm-chips" role="radiogroup" aria-label="Qué muertes se cuentan">
+          <label class="cm-chip"><input type="radio" name="metrica" value="involucra"><span>En siniestros con camiones u ómnibus (todas las víctimas)</span></label>
+          <label class="cm-chip"><input type="radio" name="metrica" value="ocupante"><span>Conductores y acompañantes de camión</span></label>
+          <label class="cm-chip"><input type="radio" name="metrica" value="vial"><span>Todas las muertes viales (para comparar)</span></label>
+        </div>
+      </div>
+      <div class="cm-f">
+        <span class="cm-lab">Cómo se mide</span>
+        <div class="cm-chips" role="radiogroup" aria-label="Cómo se mide">
+          <label class="cm-chip"><input type="radio" name="unidad" value="tasa"><span>Por millón de habitantes</span></label>
+          <label class="cm-chip"><input type="radio" name="unidad" value="pct"><span>% de las muertes viales</span></label>
+          <label class="cm-chip"><input type="radio" name="unidad" value="n"><span>Cantidad de muertes</span></label>
+        </div>
+        <span class="cm-help">«Por millón de habitantes» permite comparar países de distinto tamaño; la cantidad sola, no.</span>
+      </div>
+      <div class="cm-f">
+        <span class="cm-lab">Año</span>
+        <select class="dash-select" name="anio" data-num aria-label="Año">
+          <option>2008</option><option>2009</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option>
+        </select>
+        <span class="cm-help">2022 es el año más reciente con casi todos los países.</span>
+      </div>
+      <div class="cm-f">
+        <span class="cm-lab">Países</span>
+        <details class="cm-ms"><summary data-draw="sum_paises">—</summary>
+          <div class="cm-pop">
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Argentina">Argentina</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Brasil">Brasil</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Canadá">Canadá</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Chile">Chile</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Colombia">Colombia</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Costa Rica">Costa Rica</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Cuba">Cuba</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Ecuador">Ecuador</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="El Salvador">El Salvador</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Estados Unidos">Estados Unidos</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Guatemala">Guatemala</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="México">México</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Nicaragua">Nicaragua</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Panamá">Panamá</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Paraguay">Paraguay</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Perú">Perú</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Puerto Rico">Puerto Rico</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="República Dominicana">República Dominicana</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Uruguay">Uruguay</label>
+            <label class="cm-opt"><input type="checkbox" name="paises" value="Venezuela">Venezuela</label>
+          </div>
+        </details>
+        <span class="cm-help">Si elegís algunos, el gráfico de evolución los muestra uno por uno.</span>
+      </div>
+    </div>
+    <details class="cm-more" id="avanzadas">
+      <summary>Opciones avanzadas: calidad de los datos y estimación</summary>
+      <div class="cm-ctrls">
+        <div class="cm-f">
+          <span class="cm-lab">Qué países incluir, según qué tan bien registran</span>
+          <div class="cm-chips" role="radiogroup" aria-label="Qué países incluir">
+            <label class="cm-chip"><input type="radio" name="calidad" value="todas"><span>Todos</span></label>
+            <label class="cm-chip"><input type="radio" name="calidad" value="media"><span>Los que registran bien o regular</span></label>
+            <label class="cm-chip"><input type="radio" name="calidad" value="buena"><span>Solo los que registran bien</span></label>
+          </div>
+          <span class="cm-help">Hay países que casi nunca anotan contra qué chocó la víctima; sus cifras son menos confiables.</span>
+        </div>
+        <div class="cm-f">
+          <span class="cm-lab">Muertes en las que no se anotó contra qué chocó la víctima</span>
+          <div class="cm-chips" role="radiogroup" aria-label="Casos sin dato">
+            <label class="cm-chip"><input type="radio" name="estimar" value="si"><span>Estimarlos (recomendado)</span></label>
+            <label class="cm-chip"><input type="radio" name="estimar" value="no"><span>Contar solo los casos anotados</span></label>
+          </div>
+          <span class="cm-help">Estimar = repartir esas muertes en la misma proporción que las que sí tienen el dato. Si falta en más de 3 de cada 4 casos, o hay menos de 20 casos anotados, no se estima.</span>
+        </div>
+      </div>
+    </details>
+    <div class="cm-bar"><button type="button" class="cm-btn" data-reset hidden>Volver a la vista inicial</button></div>
+  </section>
+
+  <div class="cm-grid">
+    <section class="cm-card" id="ranking">
+      <h2 class="cm-h2">Ranking de países, <span data-draw="r_anio">—</span></h2>
+      <p class="cm-sub"><span data-draw="r_que">—</span>.<span data-novial> Las barras claras son países que registran mal contra qué chocó la víctima: su valor es menos confiable.</span></p>
+      <div class="cm-chart" data-draw="g_rank" data-source="ranking"></div>
+      <div class="cm-legend"><span><i class="cm-sw" style="background:var(--cds-chart-status-critical)"></i>Argentina</span><span data-novial><i class="cm-sw" data-draw="sw0"></i>Registra bien o regular</span><span data-novial><i class="cm-sw" data-draw="sw1"></i>Registra mal</span></div>
+      <p class="cm-sub" style="margin-top:var(--cds-gap-sm)" data-draw="r_excl" data-source="anio_ref"></p>
+      <p class="cm-sub" id="nota-eeuu" data-solo="involucra-tasa">Estados Unidos queda más abajo de lo real: según su estadística oficial tuvo 17,8 muertes por millón en 2022, más que Argentina (15,4 según su registro policial; las definiciones no son idénticas).</p>
+    </section>
+    <section class="cm-card" id="evolucion">
+      <h2 class="cm-h2">Evolución 2008–2023</h2>
+      <p class="cm-sub"><span data-frase-ev="region">Argentina frente al país típico de la región. La franja gris muestra dónde está la mitad central de los países.</span><span data-frase-ev="paises" hidden>Los países elegidos, año por año.</span> La caída de 2020 se debe a la pandemia.</p>
+      <div class="cm-chart" data-draw="g_serie" data-source="evolucion datos"></div>
+    </section>
+    <section class="cm-card" id="confianza">
+      <h2 class="cm-h2">¿Se puede confiar en la estimación?</h2>
+      <p class="cm-lead" style="margin:0">Para Argentina, la estimación da <b data-draw="c_ar_oms" data-source="contraste" data-field="tasa_estimada" data-where="clave=Argentina-2022">—</b> muertes por millón en 2022, cerca de las <b data-draw="c_ar_nac" data-source="contraste" data-field="tasa_oficial" data-where="clave=Argentina-2022">—</b> del registro policial argentino. Para Estados Unidos queda corta: <b data-draw="c_us_oms" data-source="contraste" data-field="tasa_estimada" data-where="clave=Estados Unidos-2022">—</b> contra <b data-draw="c_us_nac" data-source="contraste" data-field="tasa_oficial" data-where="clave=Estados Unidos-2022">—</b> de su estadística oficial.</p>
+      <p class="cm-sub" style="margin-top:var(--cds-gap-sm)">En los años comparados, la estimación quedó entre 5% y 27% por debajo de las cifras oficiales. Sirve para ordenar países a grandes rasgos, no para diferencias finas. El detalle año por año está en «Cómo leer estos datos».</p>
+    </section>
+    <section class="cm-card" id="calidad">
+      <h2 class="cm-h2">¿Qué tan bien registra cada país?</h2>
+      <p class="cm-sub">Porcentaje de muertes viales de <span data-draw="q_anio">—</span> en las que el certificado no dice en qué iba la víctima o contra qué chocó. Barra más larga = cifra menos confiable. Bien: menos de 35%. Regular: 35 a 60%. Mal: 60 a 75%. Con más de 75% no se estima.</p>
+      <div class="cm-chart" data-draw="g_calidad" data-source="anio_ref"></div>
+    </section>
+    <section class="cm-card cm-wide" id="tabla">
+      <h2 class="cm-h2">Los datos de <span data-draw="tb_anio">—</span>, país por país</h2>
+      <p class="cm-sub">En el celular, deslizá la tabla hacia el costado para ver todas las columnas.</p>
+      <div class="cm-tw">
+        <table class="cm-table" data-source="anio_ref" data-row-key="pais">
+          <thead><tr><th data-field="pais">País</th><th data-field="valor">Valor elegido</th><th data-field="vial">Muertes viales</th><th data-field="con_camion_u_omnibus_anotadas">Con camión u ómnibus (anotadas)</th><th data-field="ocupantes_de_camion">Conductores y acompañantes de camión</th><th data-field="pct_sin_dato">% sin dato</th><th data-field="registro">Calidad del registro</th></tr></thead>
+          <tbody data-draw="tb_datos"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <details class="cm-card cm-notes" id="notas">
+    <summary>Cómo leer estos datos: definiciones, estimación y límites</summary>
+    <ul>
+      <li><b>Por qué esta fuente.</b> La base de mortalidad de la OMS reúne los certificados de defunción de cada país clasificados con el mismo sistema (la CIE‑10). Las estadísticas viales nacionales definen «camión» y «siniestro con camión» de maneras distintas y no se pueden comparar directamente.</li>
+      <li><b>Muertes en siniestros con camiones u ómnibus.</b> Suma a quienes iban en un vehículo de transporte pesado y a los peatones, ciclistas, motociclistas y ocupantes de autos y camionetas que murieron al chocar contra un vehículo pesado o un ómnibus. No incluye a los pasajeros de ómnibus, salvo que hayan chocado contra un vehículo pesado. (Códigos V60–V69, y V04, V14, V24, V34, V44, V54 y V74.)</li>
+      <li><b>Conductores y acompañantes de camión.</b> Personas que iban en un vehículo de transporte pesado (códigos V60–V69). Es lo más cercano a «choferes de carga», pero son pocos casos por país y varía mucho de un año a otro.</li>
+      <li><b>Solo tránsito.</b> Se cuentan las muertes en la vía pública. Quedan afuera los choques con trenes y los casos ocurridos fuera de la vía pública (por ejemplo, dentro de un campo o una planta). Se incluyen las muertes en las que el certificado no dice de qué tipo de vehículo se trataba.</li>
+      <li><b>La estimación.</b> En muchos certificados figura que la persona murió en un siniestro, pero no en qué iba o contra qué chocó. Esas muertes se reparten en la misma proporción que las que sí tienen el dato. Supone que los casos sin dato se parecen a los que lo tienen. No se estima cuando el dato falta en más del 75% de las muertes viales o cuando hay menos de 20 casos anotados en el año.</li>
+      <li><b>Qué tan confiable es.</b> Comparada con el registro policial argentino (SAT, que además cuenta a los pasajeros de colectivos y micros) y con la estadística oficial de Estados Unidos (NHTSA, camiones de más de 4,5 toneladas), la estimación queda algo por debajo:
+        <div class="cm-tw" style="margin-top:8px">
+          <table class="cm-table" data-source="contraste" data-row-key="clave">
+            <thead><tr><th data-field="pais">País</th><th data-field="anio">Año</th><th data-field="tasa_oficial">Cifra oficial del país, por millón</th><th data-field="tasa_anotada">OMS, solo casos anotados</th><th data-field="tasa_estimada">OMS, con estimación</th></tr></thead>
+            <tbody data-draw="tb_contraste"></tbody>
+          </table>
+        </div>
+      </li>
+      <li><b>Lo que no se puede medir.</b> El riesgo por kilómetro recorrido, por tonelada transportada o por camión registrado, que serían mejores medidas, porque casi ningún país de la región publica esos datos de forma comparable.</li>
+      <li><b>Qué países hay.</b> Los 20 países de América con más población que informan causas de muerte a la OMS. Bolivia y Haití no informan, y Honduras dejó de hacerlo en 2013. Venezuela tiene datos hasta 2016 y El Salvador hasta 2018. 2022 tiene 18 de los 20 países; 2023, solo 14. No se incluyeron los países más chicos del Caribe.</li>
+      <li><b>Fuentes.</b> <a href="https://www.who.int/data/data-collection-tools/who-mortality-database" target="_blank" rel="noopener">OMS, archivos de mortalidad CIE‑10</a> (versión de febrero de 2026) · <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener">Banco Mundial, población</a> · <a href="https://datos.gob.ar/dataset/seguridad-muertes-viales-sistema-alerta-temprana-estadisticas-criminales-republica-argentina" target="_blank" rel="noopener">SAT Muertes Viales, Argentina</a> · <a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813588" target="_blank" rel="noopener">NHTSA, Large Trucks 2022</a>.</li>
+    </ul>
+  </details>
+</div>
+<script src="lib.js"></script>
+<script src="calculos.js"></script>
+<script src="controles.js"></script>
+<script src="graficos.js"></script>

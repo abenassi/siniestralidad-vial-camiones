@@ -1,0 +1,8 @@
+node_modules/
+pruebas/capturas/
+__pycache__/
+*.pyc
+.DS_Store
+# Descargas de las fuentes (se regeneran con los scripts)
+1-victimas-argentina/scripts/SAT-MV-BU.xlsx
+2-comparacion-america/scripts/oms/

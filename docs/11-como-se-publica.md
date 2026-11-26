@@ -60,7 +60,7 @@ Para volver atrás: `git revert` del commit y los mismos pasos. Nunca `push --fo
 
 **`pruebas/esperar-publicacion.mjs`** espera hasta 12 minutos a que `version.txt` del sitio publicado coincida con el último commit, avisa si la acción de GitHub falló, y corre `verificar-sitio.mjs` contra el sitio publicado.
 
-**`.github/workflows/publicar.yml`** se dispara con cada push a `main` (y a mano desde la pestaña Actions). Instala Python, Node y Chromium, corre `comprobar.sh` y publica con `actions/deploy-pages`. Si un paso falla, no publica: la versión anterior sigue en línea, y las capturas quedan adjuntas a la corrida. GitHub Pages está configurado con origen «GitHub Actions» (Settings → Pages).
+**`.github/workflows/publicar.yml`** se dispara con cada push a `main` (y a mano desde la pestaña Actions). Tiene dos trabajos: `probar` instala Python, Node y Chromium, corre `comprobar.sh` y sube el sitio armado; `publicar` lo publica con `actions/deploy-pages` y solo corre si `probar` terminó bien. Van separados porque publicar en el mismo trabajo falló una vez (el sitio recién subido todavía no figuraba). Si un paso falla, no publica: la versión anterior sigue en línea, y las capturas quedan adjuntas a la corrida. GitHub Pages está configurado con origen «GitHub Actions» (Settings → Pages).
 
 **`.claude/settings.json`** preaprueba los comandos habituales (comprobar, generar los HTML, `git add`, `commit`, `pull`, `revert`, `push origin main`, esperar la publicación) para que la persona no reciba pedidos de autorización que no puede evaluar, y bloquea `push --force` y la creación de ramas.
 

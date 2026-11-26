@@ -1,0 +1,52 @@
+# En cada push a main: regenera los HTML, corre las pruebas y publica el sitio en GitHub Pages.
+# Si las pruebas fallan no se publica nada y la versión anterior sigue en línea.
+name: Probar y publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.desplegar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pruebas/package-lock.json
+      - name: Instalar lo necesario para las pruebas
+        working-directory: pruebas
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Regenerar los HTML, armar el sitio y probar
+        run: bash herramientas/comprobar.sh
+      - name: Guardar las capturas si algo falló
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: capturas
+          path: pruebas/capturas
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _sitio
+      - name: Publicar
+        id: desplegar
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siniestralidad vial y camiones</title>
+<meta name="description" content="Dos tableros con datos públicos sobre muertes en siniestros viales, con foco en camiones: Argentina, y Argentina frente a otros países de América.">
+<meta property="og:title" content="Siniestralidad vial y camiones">
+<meta property="og:description" content="Dos tableros con datos públicos sobre muertes en siniestros viales, con foco en camiones.">
+<meta property="og:type" content="website">
+<style>
+:root{--fg:#1a1a18;--suave:#6b6a65;--fondo:#fff;--panel:#faf9f5;--borde:#e3e1d9;--enlace:#2f5f9e}
+@media (prefers-color-scheme: dark){:root{--fg:#eeece6;--suave:#a8a69d;--fondo:#1f1e1d;--panel:#292826;--borde:#43413d;--enlace:#8ab4e8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 8px}
+.bajada{color:var(--suave);margin:0 0 24px;max-width:60ch}
+.tableros{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.tablero{display:block;height:100%;padding:20px;border:1px solid var(--borde);border-radius:12px;background:var(--panel);color:inherit;text-decoration:none}
+.tablero:hover,.tablero:focus-visible{border-color:var(--enlace);outline:none}
+.tablero h2{font-size:20px;line-height:1.25;margin:0 0 8px}
+.tablero p{margin:0 0 12px}
+.tablero .fuente{color:var(--suave);font-size:14px}
+.tablero .abrir{display:inline-block;margin-top:4px;color:var(--enlace);font-weight:600}
+.aviso{margin:24px 0 0;padding:16px 20px;border-left:4px solid #c98a1a;background:var(--panel);border-radius:0 12px 12px 0}
+.aviso h2{font-size:16px;margin:0 0 6px}
+.aviso ul{margin:0;padding-left:20px}
+.pie{margin-top:28px;color:var(--suave);font-size:14px}
+.pie a{color:var(--enlace)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Siniestralidad vial y camiones</h1>
+  <p class="bajada">Dos tableros con datos públicos sobre las muertes en siniestros viales, con foco en camiones y otros vehículos de trabajo. Se pueden abrir y usar desde el celular.</p>
+
+  <ul class="tableros">
+    <li>
+      <a class="tablero" href="argentina/">
+        <h2>Argentina, 2017–2024</h2>
+        <p>Cuántas personas murieron en siniestros viales en Argentina, dónde, cuándo y en qué vehículos. Podés elegir provincia, tipo de camino, vehículo y más.</p>
+        <p class="fuente">Fuente: registro policial de muertes viales, Ministerio de Seguridad de la Nación.</p>
+        <span class="abrir">Abrir el tablero →</span>
+      </a>
+    </li>
+    <li>
+      <a class="tablero" href="america/">
+        <h2>Argentina frente a América, 2008–2023</h2>
+        <p>Muertes en siniestros con camiones u ómnibus: cómo está Argentina comparada con otros 19 países de América, año por año.</p>
+        <p class="fuente">Fuente: certificados de defunción reunidos por la Organización Mundial de la Salud.</p>
+        <span class="abrir">Abrir el tablero →</span>
+      </a>
+    </li>
+  </ul>
+
+  <section class="aviso">
+    <h2>Para leer bien estos datos</h2>
+    <ul>
+      <li>Ninguna de las fuentes anota si quien manejaba era chofer profesional.</li>
+      <li>Son cantidades de muertes, no el riesgo por kilómetro recorrido.</li>
+      <li>La comparación entre países es una estimación.</li>
+    </ul>
+    <p style="margin:8px 0 0">Cada tablero lo explica con más detalle.</p>
+  </section>
+
+  <p class="pie">Los datos son públicos y pertenecen a sus fuentes. El código y los datos de estos tableros están en <a href="https://github.com/abenassi/siniestralidad-vial-camiones">GitHub</a>.</p>
+</main>
+</body>
+</html>

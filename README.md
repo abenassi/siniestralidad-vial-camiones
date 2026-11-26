@@ -4,7 +4,7 @@ Dos tableros con datos públicos sobre muertes en siniestros viales, con foco en
 
 | | Qué muestra | Dónde verlo |
 |---|---|---|
-| **Tablero 1** | Muertes en rutas y calles de Argentina, 2017–2024. Se puede elegir provincia, vehículo, tipo de camino y más. | https://abenassi.github.io/siniestralidad-vial-camiones/argentina/ |
+| **Tablero 1** | Muertes en siniestros viales en Argentina, 2017–2024. Se puede elegir provincia, vehículo, tipo de camino y más. | https://abenassi.github.io/siniestralidad-vial-camiones/argentina/ |
 | **Tablero 2** | Muertes en siniestros con camiones u ómnibus: Argentina frente a otros 19 países de América, 2008–2023. | https://abenassi.github.io/siniestralidad-vial-camiones/america/ |
 
 La portada, con los dos juntos: https://abenassi.github.io/siniestralidad-vial-camiones/

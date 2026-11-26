@@ -1,0 +1,4 @@
+# Fines de línea iguales en todas las computadoras (si no, en Windows los .sh no corren y los HTML generados cambian enteros)
+* text=auto eol=lf
+*.png binary
+*.woff2 binary

@@ -28,7 +28,7 @@ export default async ({page, shot, name}) => {
   const hit = page.locator('[data-draw="g_serie"] rect.h').nth(10); await hit.scrollIntoViewIfNeeded();
   const bb = await hit.boundingBox();
   if (name === 'desktop') await page.mouse.move(bb.x + bb.width / 2, bb.y + 60); else await page.touchscreen.tap(bb.x + bb.width / 2, bb.y + 60);
-  out.tip = await page.locator('[data-draw="g_serie"] .cm-tip').innerText().catch(() => 'NO');
+  out.tip = await page.locator('[data-draw="g_serie"] .cm-tip').innerText().catch(() => 'NO TIP');
   out.errs = await page.evaluate(() => window.__errors);
   out.primerKpiY = await page.evaluate(() => Math.round(document.querySelector('#indicadores').getBoundingClientRect().top + scrollY));
   return out;

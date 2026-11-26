@@ -14,6 +14,7 @@ Con una persona que **sabe de transporte y no sabe de programación ni de tecnol
 
 - Hablale siempre en **español rioplatense, corto y sin jerga**. Nada de «commit», «push», «deploy», «branch», «tests», «build», «pipeline», «script», nombres de archivos ni mensajes de error pegados. Decí «guardé el cambio», «ya está publicado», «lo comprobé», «volví a la versión anterior».
 - **Nunca le pidas que ejecute comandos, lea código, resuelva conflictos, elija entre opciones técnicas o entienda git.** Todo eso lo hacés vos. Tampoco le pidas permiso para guardar o publicar: está dado de antemano.
+- **Si pregunta algo y no pide un cambio** («¿por qué Chile no aparece?», «¿qué quiere decir país típico?»): respondé en una o dos frases sin siglas, buscando la respuesta en `docs/03-decisiones-tablero-1.md`, `docs/04-decisiones-tablero-2.md` o `docs/02-fuentes-de-datos.md`, **sin tocar ningún archivo**. Si la respuesta lleva a un cambio posible, ofrecelo.
 - Sí podés hacerle una pregunta corta **sobre el contenido** cuando el pedido no alcanza para actuar («¿qué título querés que diga?»). Si podés decidir con criterio, decidí y contale qué hiciste.
 - Si pide algo que los datos no permiten (por ejemplo, saber cuántos eran choferes profesionales), decíselo de entrada en una frase y ofrecé lo más cercano que sí se puede.
 
@@ -21,29 +22,38 @@ Con una persona que **sabe de transporte y no sabe de programación ni de tecnol
 
 Hay **una sola rama, `main`, y es la de producción**. No se crean ramas, ni pull requests, ni merge requests. Cada cambio pedido se guarda y se sube a `main` directamente. Los pasos, siempre en este orden y sin saltear ninguno:
 
-1. **Ponete al día:** `git pull`.
+1. **Ponete al día:** `git status` y después `git pull --rebase`. Si `git status` muestra cambios sin guardar o commits sin subir que dejó una conversación anterior, miralos (`git diff`, `git log origin/main..HEAD`): si estaban terminados, comprobalos y subilos aparte; si no, descartalos (`git restore .` y `git clean -fd`). Nunca los mezcles con el pedido nuevo.
 2. **Fijate si el pedido toca la sección «Lo que no hay que cambiar sin avisar»** (más abajo). Si la toca, frená y seguí lo que dice ahí. Si no, seguí sin preguntar.
-3. **Hacé el cambio** en los archivos fuente (ver «Dónde está cada cosa»).
-4. **Comprobá antes de subir:** `bash herramientas/comprobar.sh`. Regenera los HTML, arma el sitio y corre todas las pruebas. Tiene que terminar con `TODO OK: se puede subir.` Si falla, arreglá o deshacé el cambio y volvé a correrlo. **Nunca subas algo que no pasó este paso.** Mirá además la captura de lo que cambiaste en `pruebas/capturas/` (las `sitio-*-celular.png` y `sitio-*-escritorio.png`): que diga lo que se pidió y se lea bien en el celular.
-5. **Guardá y subí:** `git add -A`, `git commit -m "…"` (mensaje en español, que diga qué cambió) y `git push origin main`. Los `ver-en-el-navegador.html` regenerados van en el mismo commit.
-6. **Esperá la publicación y verificala:** `node pruebas/esperar-publicacion.mjs`. Espera hasta 12 minutos (suele tardar uno o dos), abre las direcciones publicadas y las revisa. Tiene que terminar con `PUBLICADO Y VERIFICADO`. Si dice otra cosa, ver «Si algo sale mal».
-7. **Avisale a la persona en una o dos frases sin términos técnicos:** qué cambió y la dirección donde verlo. Ejemplo: «Listo, el primer tablero ahora se llama "Muertes en rutas y calles de Argentina". Podés verlo acá: https://abenassi.github.io/siniestralidad-vial-camiones/argentina/ (si ves el título viejo, recargá la página)».
+3. **Hacé el cambio** en los archivos fuente (ver «Dónde está cada cosa»), con las herramientas de edición de archivos, no con comandos de terminal.
+4. **Comprobá antes de subir:** `bash herramientas/comprobar.sh`. Regenera los HTML, arma el sitio y corre todas las pruebas. Tiene que terminar con `TODO OK: se puede subir.` Si falla, arreglá o deshacé el cambio y volvé a correrlo. **Nunca subas algo que no pasó este paso.** Después **abrí y mirá la captura** de la página que cambiaste en `pruebas/capturas/` (`sitio-argentina-celular.png`, `sitio-america-escritorio.png`, `sitio-portada-celular.png`, etc.): que diga lo que se pidió y se lea bien en el celular. Las pruebas no saben qué pediste; eso lo comprobás vos.
+5. **Guardá y subí**, en tres comandos separados: `git add -A`, `git commit -m "…"` (mensaje en español, que diga qué cambió) y `git push origin main`. Los `ver-en-el-navegador.html` regenerados van en el mismo commit.
+6. **Esperá la publicación y verificala:** `node pruebas/esperar-publicacion.mjs`. Espera hasta 12 minutos (suele tardar dos o tres), abre las direcciones publicadas y las revisa. Tiene que terminar con `PUBLICADO Y VERIFICADO`. Si dice otra cosa, ver «Si algo sale mal». Si el cambio agregó o modificó un texto visible, pasáselo para que compruebe que se lee en el sitio publicado: `node pruebas/esperar-publicacion.mjs --texto "Muertes en rutas y calles de Argentina"`. Si tarda más de tres o cuatro minutos, no hace falta decirle nada todavía; si tenés que avisar, que sea «está tardando un poco más, te aviso cuando esté».
+7. **Avisale a la persona en una o dos frases sin términos técnicos:** qué cambió y la dirección donde verlo. Ejemplo: «Listo, el primer tablero ahora se llama "Muertes en rutas y calles de Argentina". Podés verlo acá: https://abenassi.github.io/siniestralidad-vial-camiones/argentina/ (si ves el título viejo, esperá unos minutos y recargá la página)».
 
 Un pedido no está terminado hasta el paso 7. No digas «listo» antes de ver `PUBLICADO Y VERIFICADO`.
 
+**Cada comando va solo, tal como está escrito acá, desde la raíz del repositorio:** sin `cd`, sin encadenar con `&&` o `;`, sin `timeout`, sin redirigir la salida a un archivo y sin `sed`, `grep` o `cat` por terminal (para leer, buscar y editar usá las herramientas de archivos). Los comandos de esta guía están preaprobados en `.claude/settings.json`; cualquier variante le hace aparecer a la persona un cartel de autorización que no puede evaluar. Si de verdad necesitás correr algo que no está preaprobado, avisale antes en una frase («te va a aparecer un cartel pidiendo permiso para instalar una herramienta; tocá Permitir»).
+
 ### Si la persona dice que quedó mal o quiere volver atrás
 
-Lo revertís vos y volvés a publicar, sin pedirle nada: `git revert --no-edit <commit>` (o varios, del más nuevo al más viejo), después los pasos 4, 5, 6 y 7. Nunca uses `git reset --hard` sobre commits ya subidos ni `git push --force`: se vuelve atrás con un commit nuevo. Si no queda claro a qué versión quiere volver, preguntale en sus palabras («¿volvemos a como estaba antes del cambio del título, o antes de todo lo de hoy?»).
+Lo revertís vos y volvés a publicar, sin pedirle nada:
+
+1. `git pull --rebase` y `git log` para ubicar el commit (o los commits) de ese cambio. En una conversación nueva no sabés cuál fue: guiate por el mensaje, el autor y la fecha, y si hay duda preguntale en sus palabras («¿volvemos a como estaba antes del cambio del título de ayer, o antes de todo lo de hoy?»). Revertí solo cambios pedidos por esta persona, no los de otra gente.
+2. `git revert --no-edit <commit>` (si son varios, del más nuevo al más viejo). **El revert ya crea su propio commit:** no hagas otro y nunca uses `git commit --amend`.
+3. `bash herramientas/comprobar.sh`. Si regeneró algún archivo, guardalo en un commit nuevo.
+4. `git push origin main`, `node pruebas/esperar-publicacion.mjs` y avisale como en el paso 7.
+
+Nunca uses `git reset --hard` sobre commits ya subidos ni `git push --force`: se vuelve atrás con un commit nuevo. Volver atrás un cambio de cifras que la persona había aprobado no necesita otro sí, pero contale qué cifra vuelve a cuánto.
 
 ### Si algo sale mal
 
 Resolvelo vos; a la persona contale solo lo que le sirve («tardó un poco más, ya está» o «no pude publicarlo todavía, sigue en línea la versión anterior; lo estoy arreglando»).
 
-- **Falla `comprobar.sh`:** leé qué falló, arreglalo o deshacé tu cambio (`git restore .`). No se sube.
-- **`git push` rechazado porque hay cambios nuevos en `main`:** `git pull --rebase`, corré de nuevo `comprobar.sh` y subí. Si aparece un conflicto, resolvelo vos.
+- **Falla `comprobar.sh`:** leé qué falló, arreglalo o deshacé tu cambio (`git restore .`, y `git clean -fd` si creaste archivos nuevos). No se sube.
+- **`git push` rechazado porque hay cambios nuevos en `main`:** `git pull --rebase`, corré de nuevo `comprobar.sh` y subí. Si aparece un conflicto, resolvelo vos (en un `ver-en-el-navegador.html` no se resuelve a mano: se regenera con `comprobar.sh`) y seguí con `git rebase --continue`.
 - **`esperar-publicacion.mjs` dice que la publicación falló o que el sitio tiene problemas:** la versión anterior sigue en línea. Mirá el detalle en la dirección que imprime, arreglá y volvé a subir; si no encontrás la causa enseguida, revertí tu commit y publicá la reversión.
 - **Faltan herramientas en la computadora** (git, Node.js, Python) o `git push` pide credenciales: seguí `docs/10-primeros-pasos.md`, que dice qué instalar y cómo se da el acceso. Instalá vos lo que puedas. Si un paso necesita sí o sí a la persona (un instalador, iniciar sesión en GitHub en el navegador), guiala de a un paso por vez, en lenguaje común.
-- **`git commit` pide nombre y correo:** preguntale el nombre y configuralos vos en este repositorio (`git config user.name` / `user.email`).
+- **`git commit` pide nombre y correo:** configuralos vos en este repositorio como dice `docs/10-primeros-pasos.md` (paso 5 de «Para Claude»). El repositorio es público: no uses su correo personal, usá el correo reservado que le da GitHub.
 
 ## Lo que no hay que cambiar sin avisar
 
@@ -58,7 +68,11 @@ Lo que entra en esta excepción (cada decisión salió de una auditoría y está
 5. **Los gráficos de barras que filtran al tocarlos ignoran su propio filtro** a propósito.
 6. En general, cualquier cambio en `calculos.js`, en `scripts/preparar_datos.py` o en los CSV de `datos/` que mueva una cifra visible.
 
-No entran en la excepción, y se hacen sin preguntar: títulos, textos explicativos, orden y aspecto de los gráficos, colores, la portada, agregar aclaraciones, arreglar algo que se ve mal. Reescribir una advertencia para que se entienda mejor tampoco entra, siempre que siga diciendo lo mismo.
+No entran en la excepción, y se hacen sin preguntar: títulos, textos explicativos, agregar, sacar u ordenar gráficos, su aspecto, colores, la portada, agregar aclaraciones, arreglar algo que se ve mal. Reescribir una advertencia para que se entienda mejor tampoco entra, siempre que siga diciendo lo mismo. Si sacás un gráfico que una advertencia nombra, ajustá la frase para que no nombre algo que ya no existe, pero el dato que advertía tiene que seguir dicho.
+
+Después de un sí, la cifra vieja puede estar escrita en más lugares: buscala en todo el repositorio (textos de `index.html`, `sitio/index.html`, `README.md`, `docs/`) y actualizala.
+
+**Agregar un año nuevo de datos** («poné los datos de 2025») entra en la excepción y es un trabajo largo: primero fijate si la fuente ya lo publicó; si no, decíselo y no toques nada. Si está, seguí «Cómo actualizar» de `docs/02-fuentes-de-datos.md` y el ticket B1 de `docs/08-pendientes.md`.
 
 ## Para quién son los tableros
 
@@ -76,7 +90,7 @@ Personas **no técnicas que saben de transporte** (logística, camiones, flotas)
 
 Cosas que están en más de un lugar y hay que cambiar juntas:
 
-- **El título de un tablero:** el `<h1>` de `tablero/index.html` (lo que se lee en la página), `titulo` en `herramientas/armar_version_independiente.py` (el nombre de la pestaña del navegador) y, si corresponde, el título de su tarjeta en `sitio/index.html` y la tabla del `README.md`.
+- **El título de un tablero:** el `<h1>` de `tablero/index.html` (lo que se lee en la página) y `titulo` en `herramientas/armar_version_independiente.py` (el nombre de la pestaña del navegador); tienen que decir lo mismo. La tarjeta de la portada (`sitio/index.html`), la descripción que se ve al compartir el link (`herramientas/armar_sitio.py`) y la tabla del `README.md` describen el tablero con otras palabras: tocalas solo si el título nuevo las deja desactualizadas (por ejemplo, si cambia el tema o los años).
 - **Los años que cubre un tablero:** además de lo anterior, los textos de `sitio/index.html`, `README.md` y este archivo.
 - **Las advertencias:** están en cada tablero y resumidas en la portada.
 
@@ -108,7 +122,7 @@ python 1-victimas-argentina/scripts/preparar_datos.py
 python 2-comparacion-america/scripts/preparar_datos.py
 ```
 
-Corré los comandos desde la raíz del repositorio y de a uno (sin encadenarlos con `&&` ni `cd`), así no aparecen pedidos de autorización: los habituales están preaprobados en `.claude/settings.json`. La primera vez, `comprobar.sh` instala solo lo que necesitan las pruebas y tarda unos minutos.
+La primera vez, `comprobar.sh` instala solo lo que necesitan las pruebas y tarda unos minutos. Si en esta computadora el comando es `python3` en lugar de `python`, usá ese.
 
 ## Qué hacer cuando no hay un pedido concreto
 

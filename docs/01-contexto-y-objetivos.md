@@ -6,7 +6,7 @@
 2. **Un artifact para compartir con otra persona** que mostrara la siniestralidad vial, con todos los filtros que los datos permitieran, cada uno con el tipo de control más usual desde el punto de vista de la usabilidad, y con un link a los datos originales.
 3. **Un segundo artifact** que comparara la siniestralidad de camiones de Argentina con otros países de América Latina o de América, idealmente para distintos años.
 4. **Una revisión completa de ambos**, pensando en la interpretabilidad y la usabilidad para una persona no técnica que sabe de transporte, y en que fueran robustos.
-5. **Que se pudieran entregar a otra persona** para que los siga desarrollando por su cuenta, de forma sencilla, incluso con una cuenta gratuita de Claude.
+5. **Que se pudieran entregar a otra persona** para que los siga desarrollando por su cuenta, de forma sencilla, incluso con una cuenta gratuita de Claude. (Ese pedido era de la etapa de los artifacts; hoy se continúa con Claude Code, que necesita un plan pago: ver `10-primeros-pasos.md`.)
 6. **Traspasar todo a un agente de Claude Code** en un repositorio público de GitHub, con el archivo de datos adentro y esta documentación. De ahí en más, ese agente toma el control.
 7. **Publicar los tableros en GitHub Pages** con despliegue automático, y **dejar el repositorio listo para que lo continúe una persona no técnica** que tiene Claude pero no sabe de programación: pide cambios en lenguaje común y los ve aparecer en las direcciones publicadas. Las reglas de ese modo de trabajo (una sola rama, sin pedir permiso, probar antes de subir, verificar después, volver atrás si lo pide) están en `CLAUDE.md`.
 
@@ -27,6 +27,8 @@ Consecuencias prácticas:
 La pregunta original, «siniestralidad de conductores profesionales», no se puede responder directamente con datos abiertos: ninguna base registra ocupación ni tipo de licencia. Lo que se construyó es la mejor aproximación por tipo de vehículo. Esta limitación está dicha en ambos tableros y hay que mantenerla dicha.
 
 ## Cómo trabaja el dueño del proyecto
+
+Esto describe a Agustín, el dueño. Quien pide cambios en el día a día puede ser otra persona, no técnica: cómo tratarla está en `CLAUDE.md`, «Con quién trabajás».
 
 Cosas que dijo o que se vieron en la conversación y que conviene respetar:
 

@@ -54,19 +54,26 @@ Para volver atrás: `git revert` del commit y los mismos pasos. Nunca `push --fo
 
 **`herramientas/armar_sitio.py`** arma `_sitio/`: copia la portada, copia cada tablero a `argentina/index.html` y `america/index.html` agregándole arriba el enlace «← Ver los dos tableros» y la descripción que se ve al compartir el link, y escribe `version.txt` con el commit.
 
-**`pruebas/probar.sh`** renderiza `tablero/index.html` de cada tablero en Chromium con un `dash` simulado, en tres vistas (1280 px, 400 px táctil y 400 px oscuro), corre un escenario por tablero (`escenario-tablero-*.mjs`: vistas rápidas, desplegables, clic en barras, tooltips, casos vacíos, y en el tablero 2 las 270 combinaciones de opciones) y deja capturas y un JSON por tablero en `pruebas/capturas/`. **`veredicto.mjs`** lee esos JSON y hace fallar la corrida si hay errores de JavaScript, dibujos guardados con contenido, textos con `NaN`/`undefined`/`null`, desbordes, textos pisados o un escenario que no terminó. Los problemas conocidos que no frenan están en la lista `CONOCIDOS` de ese archivo (hoy uno: números que se pisan en la matriz del tablero 1 a 400 px, ticket C6).
+**`herramientas/comprobar.sh`** encadena todo lo anterior a una subida: busca Python y Node, instala las dependencias de las pruebas si faltan o cambió `package-lock.json`, regenera, arma el sitio, corre `probar.sh` y `verificar-sitio.mjs`.
 
-**`pruebas/verificar-sitio.mjs`** abre la portada y los dos tableros tal como se publican, en 1280 px y 400 px, y comprueba que cargan sin errores, con cifras en el párrafo inicial y en los indicadores, con gráficos dibujados, sin pasarse del ancho y con los enlaces entre páginas. Sin argumentos revisa `_sitio/`; con una dirección revisa el sitio publicado.
+**`pruebas/probar.sh`** renderiza `tablero/index.html` de cada tablero en Chromium con un `dash` simulado, en tres vistas (1280 px, 400 px táctil y 400 px oscuro), corre un escenario por tablero (`escenario-tablero-*.mjs`: vistas rápidas, desplegables, clic en barras, tooltips, casos vacíos, y en el tablero 2 las 270 combinaciones de opciones) y deja capturas y un JSON por tablero en `pruebas/capturas/`. **`veredicto.mjs`** lee esos JSON y hace fallar la corrida si hay errores de JavaScript, dibujos guardados con contenido, textos con `NaN`/`undefined`/`null`, desbordes, textos pisados, un escenario que no terminó o un control que dejó de hacer lo esperado (la lista `esperado`: que una vista rápida filtre, que el tooltip aparezca, etc.). Las pruebas dibujan con una tipografía propia (Noto Sans, incluida como dependencia) para que los anchos den igual en Linux, Mac y Windows. Los problemas conocidos que no frenan están en la lista `CONOCIDOS` de ese archivo (hoy uno: números que se pisan en la matriz del tablero 1 a 400 px, ticket C6).
 
-**`pruebas/esperar-publicacion.mjs`** espera hasta 12 minutos a que `version.txt` del sitio publicado coincida con el último commit, avisa si la acción de GitHub falló, y corre `verificar-sitio.mjs` contra el sitio publicado.
+**`pruebas/verificar-sitio.mjs`** abre la portada y los dos tableros tal como se publican, en 1280 px y 400 px, y comprueba que cargan sin errores, con cifras en el párrafo inicial y en los indicadores, con cada gráfico visible dibujado (al menos tres marcas), sin pasarse del ancho y con los enlaces entre páginas. Sin argumentos revisa `_sitio/`; con una dirección revisa el sitio publicado. Con `--texto "…"` exige además que ese texto se lea en alguna página.
+
+**`pruebas/esperar-publicacion.mjs`** espera hasta 12 minutos a que `version.txt` del sitio publicado sea el último commit o uno posterior que lo incluya (pasa cuando hay dos subidas seguidas), avisa si la acción de GitHub falló (una corrida cancelada porque llegó otra más nueva no cuenta como falla), y corre `verificar-sitio.mjs` contra el sitio publicado, también con `--texto`. Si la computadora tiene sesión de `gh`, la usa para consultar el estado sin el límite de pedidos anónimos.
 
 **`.github/workflows/publicar.yml`** se dispara con cada push a `main` (y a mano desde la pestaña Actions). Tiene dos trabajos: `probar` instala Python, Node y Chromium, corre `comprobar.sh` y sube el sitio armado; `publicar` lo publica con `actions/deploy-pages` y solo corre si `probar` terminó bien. Van separados porque publicar en el mismo trabajo falló una vez (el sitio recién subido todavía no figuraba). Si un paso falla, no publica: la versión anterior sigue en línea, y las capturas quedan adjuntas a la corrida. GitHub Pages está configurado con origen «GitHub Actions» (Settings → Pages).
 
-**`.claude/settings.json`** preaprueba los comandos habituales (comprobar, generar los HTML, `git add`, `commit`, `pull`, `revert`, `push origin main`, esperar la publicación) para que la persona no reciba pedidos de autorización que no puede evaluar, y bloquea `push --force` y la creación de ramas.
+**`.claude/settings.json`** preaprueba los comandos habituales (comprobar, generar los HTML, `git add`, `commit`, `pull`, `revert`, `push origin main`, esperar la publicación) para que la persona no reciba pedidos de autorización que no puede evaluar, y bloquea `push --force` en sus variantes, `commit --amend` y `checkout -b` / `switch -c`. Los permisos se aplican comando por comando: por eso `CLAUDE.md` pide correrlos de a uno y tal como están escritos.
 
 ## Qué necesita una computadora para trabajar acá
 
 Git, Node.js 20 o más nuevo y Python 3. La primera vez, `comprobar.sh` instala las dependencias de las pruebas (`npm ci` y Chromium de Playwright, unos 300 MB). Para regenerar datos desde las fuentes hacen falta además `pandas` y `openpyxl` (ver `02-fuentes-de-datos.md`).
+
+## Límites conocidos de las pruebas
+
+- Los escenarios con clics y combinaciones de filtros corren sobre `tablero/index.html` con el `dash` simulado de `render.mjs`; del sitio tal como se publica (con el `dash` de `armar_version_independiente.py`) solo se prueba la carga inicial. Los valores iniciales están duplicados en `probar.sh` y en `armar_version_independiente.py`. Ticket A8.
+- El lector de CSV de la versión publicada descarta en silencio las filas con una cantidad de columnas distinta a la del encabezado.
 
 ## Permisos
 
@@ -80,4 +87,5 @@ Git, Node.js 20 o más nuevo y Python 3. La primera vez, `comprobar.sh` instala 
 | `comprobar.sh` falla | Leer la lista que imprime; las capturas están en `pruebas/capturas/`. No subir. |
 | El push se rechaza | Alguien subió antes: `git pull --rebase`, comprobar de nuevo y subir. |
 | La acción falla en GitHub pero en la computadora pasaba | Ver la corrida en la pestaña Actions y bajar las capturas adjuntas. Suele ser una diferencia de tipografías que cambia un ancho. |
+| En Windows un `.sh` falla con `\r` | Fines de línea: `.gitattributes` los fija en LF; volver a traer el repositorio. |
 | El sitio muestra la versión vieja | GitHub Pages guarda copia unos 10 minutos: recargar. `esperar-publicacion.mjs` evita la copia agregando un parámetro a la dirección. |

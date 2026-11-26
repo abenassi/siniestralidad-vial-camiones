@@ -7,3 +7,8 @@ __pycache__/
 1-victimas-argentina/scripts/SAT-MV-BU.xlsx
 2-comparacion-america/scripts/oms/
 _sitio/
+# Configuración personal y archivos del sistema: no se suben
+.claude/settings.local.json
+.env*
+Thumbs.db
+desktop.ini

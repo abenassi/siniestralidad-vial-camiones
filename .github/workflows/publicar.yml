@@ -9,8 +9,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: publicar
@@ -35,6 +33,8 @@ jobs:
         run: npm ci && npx playwright install --with-deps chromium
       - name: Regenerar los HTML, armar el sitio y probar
         run: bash herramientas/comprobar.sh
+      - name: Avisar si los ver-en-el-navegador.html guardados no estaban regenerados
+        run: git diff --quiet -- '*/ver-en-el-navegador.html' || echo "::warning::Los ver-en-el-navegador.html del repositorio no coinciden con el código. Lo publicado está bien (se regenera acá), pero falta correr herramientas/comprobar.sh antes de subir."
       - name: Guardar las capturas si algo falló
         if: failure()
         uses: actions/upload-artifact@v7

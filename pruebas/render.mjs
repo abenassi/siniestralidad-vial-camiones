@@ -10,18 +10,23 @@ const defaults = JSON.parse(defaultsArg);
 const d3src = fs.readFileSync(new URL('./node_modules/d3/dist/d3.min.js', import.meta.url), 'utf8');
 const papa = fs.readFileSync(new URL('./node_modules/papaparse/papaparse.min.js', import.meta.url), 'utf8');
 const csvs = Object.fromEntries(pairs.map((p) => { const [id, f] = p.split('='); return [id, fs.readFileSync(f, 'utf8')]; }));
+// Tipografía incluida en las pruebas: así los anchos de los textos (y los chequeos de textos cortados o pisados)
+// dan lo mismo en Linux, Mac y Windows.
+const fuente = (peso) => fs.readFileSync(new URL(`./node_modules/@fontsource/noto-sans/files/noto-sans-latin-${peso}-normal.woff2`, import.meta.url)).toString('base64');
+const FUENTES = [400, 600].map((p) => `@font-face{font-family:"Pruebas";font-weight:${p};src:url(data:font/woff2;base64,${fuente(p)}) format("woff2")}`).join('\n');
 const body = html.replace(/<script[^>]*>[\s\S]*?<\/script>/g, '');
 const scripts = [...html.matchAll(/<script(?:\s+src="([^"]+)")?>([\s\S]*?)<\/script>/g)].map((m) => (m[1] ? fs.readFileSync(path.join(path.dirname(htmlPath), m[1]), 'utf8') : m[2]));
 
 const shell = (dark) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
+${FUENTES}
 :root{--color-fg:${dark ? '#eee' : '#1a1a18'};--color-fg-muted:${dark ? '#aaa' : '#6b6a65'};--color-bg:${dark ? '#1f1e1d' : '#fff'};--color-panel:${dark ? '#2a2927' : '#faf9f5'};--color-border-line:${dark ? '#444' : '#e3e1d9'};
---color-ok:#2a7;--color-warn:#c80;--color-bad:#c33;--font-anthropic-sans:system-ui,sans-serif;--font-anthropic-serif:Georgia,serif;
+--color-ok:#2a7;--color-warn:#c80;--color-bad:#c33;--font-anthropic-sans:"Pruebas",system-ui,sans-serif;--font-anthropic-serif:Georgia,serif;
 --cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:16px;--cds-font-size-title:26px;--cds-font-weight-medium:600;
 --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:28px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-pad-xl:24px;--cds-radius:8px;
 --cds-chart-muted:#bbb;--cds-chart-status-critical:#c2452d;--cds-chart-grid:${dark ? '#3a3a3a' : '#ecebe6'};--cds-chart-axis:#bbb;--cds-chart-reference:#999;--cds-text-secondary:${dark ? '#aaa' : '#6b6a65'};
 --cds-surface-popover:${dark ? '#333' : '#fff'};--cds-border:#ccc;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.15);--c0:#3d6fb4;--c1:#d18a3a}
-body{margin:0;background:var(--color-bg);font-family:system-ui,sans-serif;font-size:14px}
+body{margin:0;background:var(--color-bg);font-family:"Pruebas",system-ui,sans-serif;font-size:14px}
 #dash-root{padding:16px}
 .dash-select{font:inherit;padding:6px 8px;border:1px solid var(--color-border-line);border-radius:8px;background-color:var(--color-bg);color:var(--color-fg)}
 </style></head><body><div id="dash-root">${body}</div></body></html>`;
@@ -75,6 +80,7 @@ for (const [name, width, dark] of [['desktop', 1280, false], ['mobile', 400, fal
   await page.addScriptTag({content: papa});
   await page.addScriptTag({content: shim});
   for (const s of scripts) await page.addScriptTag({content: s});
+  await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => window.__rerun());
   await page.waitForTimeout(150);
   const shot = async (suffix, opts = {}) => { const f = `${outPrefix}-${name}${suffix ? '-' + suffix : ''}.png`; await page.screenshot({path: f, fullPage: true, ...opts}); return f; };

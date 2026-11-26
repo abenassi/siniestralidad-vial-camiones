@@ -1,6 +1,6 @@
 # Pendientes
 
-Escritos como tickets: cada uno tiene qué hacer, por qué, y cómo saber que está terminado. El orden dentro de cada grupo es la prioridad sugerida. Ninguno fue pedido explícitamente por el dueño del proyecto todavía: son los que quedaron abiertos en la conversación. Conviene que él los priorice antes de empezar.
+Escritos como tickets: cada uno tiene qué hacer, por qué, y cómo saber que está terminado. El orden dentro de cada grupo es la prioridad sugerida. Son los que quedaron abiertos; ninguno es urgente. Los que cambian cifras (casi todo el grupo B) necesitan el sí de quien los pide, como dice `CLAUDE.md`.
 
 **El dueño del proyecto los sigue además en Trello:** https://trello.com/b/wN4f9HpG/siniestralidad-vial-y-camiones (privado). Cada ticket tiene su tarjeta con el mismo código. Quien no tenga acceso a Trello trabaja con este documento: al resolver un pendiente o encontrar uno nuevo, se actualiza acá.
 
@@ -32,6 +32,11 @@ Escritos como tickets: cada uno tiene qué hacer, por qué, y cómo saber que es
 ### A7. Probar si desde Claude Code en la web se puede subir directo a `main`
 **Por qué.** En claude.ai/code no hay que instalar nada en la computadora, pero la documentación solo describe que sube a una rama aparte para abrir un pull request. Si pudiera subir directo a `main`, la guía de primeros pasos se reduciría a conectar GitHub.
 **Listo cuando.** Está probado y, si funciona, `10-primeros-pasos.md` lo ofrece como camino principal.
+
+### A8. Probar los escenarios sobre el sitio tal como se publica
+**Por qué.** Los escenarios (clics, filtros, 270 combinaciones) corren con un `dash` simulado distinto del que trae la versión publicada, y los valores iniciales están duplicados en `pruebas/probar.sh` y `herramientas/armar_version_independiente.py`. Hoy coinciden, pero una diferencia futura no se notaría.
+**Qué.** Un único archivo con el `dash` mínimo y los valores iniciales, usado por las pruebas y por la versión publicada; o correr los mismos escenarios contra `_sitio/`. Que el lector de CSV avise si descarta filas.
+**Listo cuando.** Romper algo solo en la versión publicada hace fallar `comprobar.sh`.
 
 ## B. Datos
 

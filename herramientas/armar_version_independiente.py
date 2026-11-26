@@ -104,5 +104,5 @@ for carpeta, cfg in TABLEROS.items():
         partes.append(f"<script>\n{js((base / 'tablero' / f).read_text(encoding='utf-8'))}</script>")
     partes.append("<script>window.__iniciar();</script>\n</body></html>\n")
     salida = base / "ver-en-el-navegador.html"
-    salida.write_text("\n".join(partes), encoding="utf-8")
+    salida.write_text("\n".join(partes), encoding="utf-8", newline="\n")
     print(salida, round(salida.stat().st_size / 1e6, 1), "MB")

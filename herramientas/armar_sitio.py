@@ -39,7 +39,7 @@ for direccion, (carpeta, descripcion) in TABLEROS.items():
     metas = f'</title>\n<meta name="description" content="{descripcion}">\n<meta property="og:description" content="{descripcion}">'
     html = html.replace(marca_cabecera, metas, 1).replace(marca_cuerpo, "<body>" + VOLVER + '<div id="dash-root">', 1)
     (SALIDA / direccion).mkdir()
-    (SALIDA / direccion / "index.html").write_text(html, encoding="utf-8")
+    (SALIDA / direccion / "index.html").write_text(html, encoding="utf-8", newline="\n")
 
 version = os.environ.get("GITHUB_SHA") or subprocess.run(
     ["git", "rev-parse", "HEAD"], cwd=RAIZ, capture_output=True, text=True).stdout.strip()

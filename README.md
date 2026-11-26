@@ -13,9 +13,9 @@ La portada, con los dos juntos: https://abenassi.github.io/siniestralidad-vial-c
 
 No hace falta saber de programación. Los cambios se le piden a Claude, con tus palabras, y Claude se ocupa de todo lo demás.
 
-1. Abrí **Claude Code** en este proyecto. Si es la primera vez, seguí la [guía de primeros pasos](docs/10-primeros-pasos.md).
+1. Abrí la aplicación de Claude en tu computadora, entrá a la pestaña **Code** y abrí la carpeta del proyecto. Si es la primera vez, seguí antes la [guía de primeros pasos](docs/10-primeros-pasos.md). El chat común de Claude no sirve para esto: tiene que ser la pestaña Code.
 2. Escribí lo que querés, como se lo pedirías a una persona.
-3. Claude hace el cambio, comprueba que nada se haya roto, lo publica y te avisa en un par de minutos con la dirección donde verlo.
+3. Claude hace el cambio, comprueba que nada se haya roto, lo publica y te avisa en unos minutos con la dirección donde verlo.
 
 Ejemplos de pedidos:
 
@@ -27,9 +27,10 @@ Ejemplos de pedidos:
 
 Cosas que conviene saber:
 
+- **Cada cambio se ve enseguida en internet**, para todos los que tengan el link. No hay una versión de prueba aparte. Claude lo comprueba antes de publicarlo y, si algo sale mal, lo vuelve atrás en unos minutos.
 - **Si algo no te gusta, se vuelve atrás.** Decile «volvé a como estaba» y lo deshace.
 - **Claude no te va a pedir permiso para publicar**, salvo en un caso: si tu pedido cambia cómo se calculan las cifras o saca una advertencia sobre los límites de los datos. Ahí primero te explica qué número cambiaría, de cuánto a cuánto, y espera tu sí.
-- **Si después de un cambio ves la versión vieja**, recargá la página.
+- **Si después de un cambio ves la versión vieja**, esperá unos minutos y recargá la página (en el celular, cerrala y volvela a abrir).
 - **No sabés qué pedir:** preguntale «¿qué se puede mejorar?» y te propone opciones de la lista de pendientes.
 
 ## Lo que dicen los datos (noviembre de 2026)
@@ -43,15 +44,16 @@ Las cifras tienen límites importantes, explicados dentro de cada tablero: ningu
 
 ## De dónde salen los datos
 
-- [Registro policial de muertes viales (SAT‑MV), Ministerio de Seguridad de la Nación](https://datos.gob.ar/dataset/seguridad-muertes-viales-sistema-alerta-temprana-estadisticas-criminales-republica-argentina)
+- [Registro policial de muertes viales, Ministerio de Seguridad de la Nación](https://datos.gob.ar/dataset/seguridad-muertes-viales-sistema-alerta-temprana-estadisticas-criminales-republica-argentina)
 - [Certificados de defunción reunidos por la Organización Mundial de la Salud](https://www.who.int/data/data-collection-tools/who-mortality-database)
 - [Población, Banco Mundial](https://data.worldbank.org/indicator/SP.POP.TOTL)
-- [Estadística oficial de Estados Unidos sobre camiones, NHTSA 2022](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813588)
+- [Estadística oficial de Estados Unidos sobre camiones, 2022](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813588)
 
-Los datos pertenecen a sus fuentes. El repositorio todavía no tiene una licencia definida para el código.
+Los datos pertenecen a sus fuentes.
 
 ## Para quien quiera lo técnico
 
 - [docs/11-como-se-publica.md](docs/11-como-se-publica.md): cómo está armado el repositorio, cómo se prueba y cómo se publica.
 - [docs/00-indice.md](docs/00-indice.md): el resto de la documentación (fuentes, decisiones de método, diseño, historial y pendientes).
 - [CLAUDE.md](CLAUDE.md): las reglas que sigue Claude al trabajar acá.
+- El repositorio todavía no tiene una licencia definida para el código.

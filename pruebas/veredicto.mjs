@@ -29,6 +29,28 @@ for (const archivo of process.argv.slice(2)) {
     };
     for (const [k, x] of Object.entries(s)) revisar(k, x);
     if (typeof s.ini !== 'string' || !/\d/.test(s.ini)) fallas.push(`${archivo} · ${vista} · el párrafo inicial no tiene cifras`);
+    // Lo que cada escenario tiene que haber logrado (si un control deja de funcionar sin dar error, se nota acá).
+    const esperado = archivo.endsWith('t1.json') ? {
+      'la vista rápida «camión» cambia el párrafo inicial': s.camion && s.camion !== s.ini,
+      'la vista rápida «camión» queda marcada': s.pressed === 'true',
+      'la vista rápida «camión» aparece en «Estás viendo»': /Camión/.test(s.activos || ''),
+      'destildar la vista rápida vuelve al párrafo inicial': s.des === s.ini,
+      'el desplegable de provincias muestra la elegida': s.sum === 'Córdoba',
+      'el desplegable sigue abierto después de marcar': s.openAfter === '',
+      'tocar una barra filtra': /Iba en/.test(s.barra || ''),
+      'las barras siguen todas después de filtrar': s.barrasTrasClic >= 5,
+      'el tooltip aparece': s.tipVisible === true && /\d/.test(s.tip || ''),
+      'la combinación sin casos da un párrafo distinto': s.vacio && s.vacio !== s.ini,
+    } : {
+      'hay ranking de países': typeof s.rank === 'string' && s.rank.split('|').length >= 5,
+      'elegir países sin Argentina avisa que no hay dato': /Argentina no tiene dato/.test(s.sinArg || ''),
+      'elegir cuatro países cambia el párrafo': s.cuatro && s.cuatro !== s.ini,
+      'sin estimar cambia el valor y muestra el aviso': s.noEst && s.noEst !== s.ini && s.avisoVisible === true,
+      '«todas las muertes viales» deshabilita el porcentaje': s.pctDisabled === true,
+      'el tooltip aparece': /\d/.test(s.tip || ''),
+      'cada combinación de opciones tiene su párrafo': s.frases && Object.keys(s.frases).length === 18,
+    };
+    for (const [que, ok] of Object.entries(esperado)) if (!ok) fallas.push(`${archivo} · ${vista} · no se cumple: ${que}`);
   }
 }
 const unicas = [...new Set(fallas)];

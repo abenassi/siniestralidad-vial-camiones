@@ -8,6 +8,7 @@
 4. **Una revisión completa de ambos**, pensando en la interpretabilidad y la usabilidad para una persona no técnica que sabe de transporte, y en que fueran robustos.
 5. **Que se pudieran entregar a otra persona** para que los siga desarrollando por su cuenta, de forma sencilla, incluso con una cuenta gratuita de Claude.
 6. **Traspasar todo a un agente de Claude Code** en un repositorio público de GitHub, con el archivo de datos adentro y esta documentación. De ahí en más, ese agente toma el control.
+7. **Publicar los tableros en GitHub Pages** con despliegue automático, y **dejar el repositorio listo para que lo continúe una persona no técnica** que tiene Claude pero no sabe de programación: pide cambios en lenguaje común y los ve aparecer en las direcciones publicadas. Las reglas de ese modo de trabajo (una sola rama, sin pedir permiso, probar antes de subir, verificar después, volver atrás si lo pide) están en `CLAUDE.md`.
 
 ## Para quién son los tableros
 

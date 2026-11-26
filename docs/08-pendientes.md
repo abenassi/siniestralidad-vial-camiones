@@ -2,19 +2,19 @@
 
 Escritos como tickets: cada uno tiene qué hacer, por qué, y cómo saber que está terminado. El orden dentro de cada grupo es la prioridad sugerida. Ninguno fue pedido explícitamente por el dueño del proyecto todavía: son los que quedaron abiertos en la conversación. Conviene que él los priorice antes de empezar.
 
-**El tablero de trabajo es Trello:** https://trello.com/b/wN4f9HpG/siniestralidad-vial-y-camiones (privado). Cada ticket de este documento tiene su tarjeta con el mismo código. Al 26/11/2026: A3 y A5 están en «To Do»; A1, A2 y A4 esperan a una persona en «Review / Needs Human Input»; los grupos B y C están en «Inbox» sin priorizar. Si este documento y Trello difieren, vale Trello.
+**El dueño del proyecto los sigue además en Trello:** https://trello.com/b/wN4f9HpG/siniestralidad-vial-y-camiones (privado). Cada ticket tiene su tarjeta con el mismo código. Quien no tenga acceso a Trello trabaja con este documento: al resolver un pendiente o encontrar uno nuevo, se actualiza acá.
+
+## Resueltos
+
+- **A2. Dónde viven los tableros** (26/11/2026): GitHub Pages. Direcciones en `11-como-se-publica.md`.
+- **A5. Integración continua** (26/11/2026): la acción `Probar y publicar` corre las pruebas en cada subida a `main` y solo publica si pasan. De paso se corrigió que `pruebas/probar.sh` terminaba bien aunque encontrara errores.
 
 ## A. Cierre del traspaso
 
-### A1. Abrir los dos artifacts publicados y confirmar el chequeo de la plataforma
-**Por qué.** El chequeo propio de Claude solo corre con el tablero abierto, y nadie lo abrió después de la última publicación.
-**Qué.** Lo hace una persona: abrir las dos direcciones de `07-publicacion-en-claude.md` y mirar que no aparezca ningún aviso de error.
-**Listo cuando.** Los dos se ven completos en escritorio y celular.
-
-### A2. Decidir dónde viven los tableros de ahora en más
-**Por qué.** No se sabe si un agente de Claude Code puede republicar los artifacts. Si no puede, cada cambio hecho acá deja desactualizada la versión publicada.
-**Qué.** Elegir entre las opciones de `07`: GitHub Pages con `ver-en-el-navegador.html`, republicar a mano desde claude.ai, o investigar la automatización.
-**Listo cuando.** La decisión está escrita en `07` y, si es GitHub Pages, hay un link público funcionando y un paso que regenera los HTML al cambiar el código.
+### A1. Decidir qué se hace con los artifacts de Claude
+**Por qué.** Los tableros nacieron como artifacts privados de Claude (direcciones en `07`). Desde que se publican en GitHub Pages ya no se actualizan, y si alguien tiene ese link ve una versión vieja.
+**Qué.** Lo decide el dueño del proyecto: borrarlos o dejarlos sin compartir.
+**Listo cuando.** No queda ninguna versión vieja circulando.
 
 ### A3. Probar la descarga automática de los scripts de datos
 **Por qué.** `preparar_datos.py` se verificó con los archivos ya descargados; la descarga dentro del script nunca se corrió. Las direcciones de la OMS llevan un parámetro de versión que cambia.
@@ -24,9 +24,14 @@ Escritos como tickets: cada uno tiene qué hacer, por qué, y cómo saber que es
 ### A4. Elegir una licencia
 **Qué.** Agregar `LICENSE` para el código y aclarar en el README que los datos son de sus fuentes.
 
-### A5. Integración continua
-**Qué.** Una acción de GitHub que corra `pruebas/probar.sh` y verifique que `ver-en-el-navegador.html` está regenerado.
-**Listo cuando.** Un cambio que rompe un tablero hace fallar la verificación.
+### A6. Probar la guía de primeros pasos con la persona real
+**Por qué.** `10-primeros-pasos.md` se escribió sin poder probarla en una computadora con Windows o Mac de alguien no técnico.
+**Qué.** Acompañar la primera instalación y corregir la guía con lo que falle.
+**Listo cuando.** La persona hizo un cambio sola y lo vio publicado.
+
+### A7. Probar si desde Claude Code en la web se puede subir directo a `main`
+**Por qué.** En claude.ai/code no hay que instalar nada en la computadora, pero la documentación solo describe que sube a una rama aparte para abrir un pull request. Si pudiera subir directo a `main`, la guía de primeros pasos se reduciría a conectar GitHub.
+**Listo cuando.** Está probado y, si funciona, `10-primeros-pasos.md` lo ofrece como camino principal.
 
 ## B. Datos
 
@@ -67,6 +72,9 @@ Escritos como tickets: cada uno tiene qué hacer, por qué, y cómo saber que es
 
 ### C1. Activar con teclado las barras que filtran
 Única falta de accesibilidad conocida. El filtro equivalente ya existe en los desplegables.
+
+### C6. En el celular se pisan números en la matriz «iba en / contra» (tablero 1)
+A 400 px de ancho las pruebas detectan 3 pares de textos superpuestos en ese gráfico (`g_matriz`). Hoy es un problema conocido que no frena la publicación (lista `CONOCIDOS` de `pruebas/veredicto.mjs`). Listo cuando `comprobar.sh` pasa sin esa excepción.
 
 ### C2. Mapa por provincia o departamento
 La base tiene latitud y longitud. Un mapa de rutas con más muertes en siniestros con camión es probablemente lo más útil para alguien de transporte.

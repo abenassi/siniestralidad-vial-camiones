@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(bash herramientas/comprobar.sh *)",
+      "Bash(python herramientas/armar_version_independiente.py *)",
+      "Bash(python3 herramientas/armar_version_independiente.py *)",
+      "Bash(python herramientas/armar_sitio.py *)",
+      "Bash(python3 herramientas/armar_sitio.py *)",
+      "Bash(bash pruebas/probar.sh *)",
+      "Bash(npm run probar *)",
+      "Bash(npm ci *)",
+      "Bash(npm install *)",
+      "Bash(npx playwright install chromium *)",
+      "Bash(node pruebas/esperar-publicacion.mjs *)",
+      "Bash(node pruebas/verificar-sitio.mjs *)",
+      "Bash(node pruebas/veredicto.mjs *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git fetch *)",
+      "Bash(git pull *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git revert *)",
+      "Bash(git restore *)",
+      "Bash(git push)",
+      "Bash(git push origin main)",
+      "Bash(git config user.name *)",
+      "Bash(git config user.email *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force *)",
+      "Bash(git push * -f *)",
+      "Bash(git checkout -b *)",
+      "Bash(git switch -c *)"
+    ]
+  }
+}

@@ -25,6 +25,9 @@ Qué salió bien y mal, para repetir lo primero y evitar lo segundo. Conviene su
 **Herramientas que el entorno no tenía.** No había credenciales válidas de GitHub en el entorno donde se armó el repositorio, y la publicación de artifacts obliga a reenviar cada archivo entero.
 → Verificar al principio qué se puede hacer desde cada entorno, antes de planificar el traspaso.
 
+**Las pruebas no podían fallar.** `probar.sh` imprimía los problemas en un JSON y terminaba siempre bien; dependía de que alguien leyera la salida. Se descubrió al armar el despliegue automático.
+→ Una prueba que no puede terminar en error no protege nada. Al heredar un arnés, romper algo a propósito y ver que avisa.
+
 ## Lo que salió bien
 
 **Revisores independientes con papeles distintos.** Lectura, datos, interacción y verificación final encontraron problemas diferentes, casi sin superponerse. El auditor de datos encontró los errores de método; el de interacción, los tooltips; los de lectura, el vocabulario.

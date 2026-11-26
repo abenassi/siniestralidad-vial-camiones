@@ -13,12 +13,14 @@ Todo el contexto de la conversación en la que se construyeron los tableros, pas
 | [07-publicacion-en-claude.md](07-publicacion-en-claude.md) | Cómo funcionan los tableros dentro de Claude y cómo se publican |
 | [08-pendientes.md](08-pendientes.md) | Tareas abiertas, escritas como tickets |
 | [09-lecciones.md](09-lecciones.md) | Qué salió bien y mal en el proceso, para no repetirlo |
+| [10-primeros-pasos.md](10-primeros-pasos.md) | Guía para una persona no técnica que arranca de cero: qué instalar y cómo obtener acceso |
+| [11-como-se-publica.md](11-como-se-publica.md) | Lo técnico: estructura, pruebas, publicación en GitHub Pages y permisos |
 
-Orden sugerido para un agente que recién llega: 01, después 03 o 04 según el tablero que vaya a tocar, y 08 para elegir tarea. El resto es consulta.
+Orden sugerido para un agente que recién llega: `CLAUDE.md` (reglas de trabajo), 01, después 03 o 04 según el tablero que vaya a tocar, y 08 para elegir tarea. El resto es consulta. Para un cambio chico de texto o de aspecto alcanza con `CLAUDE.md`.
 
-## Estado al momento del traspaso (26/11/2026)
+## Estado (26/11/2026)
 
-- Los dos tableros están publicados como artifacts privados de Claude, en su versión revisada. Las direcciones están en `07-publicacion-en-claude.md`.
-- El código y los datos de este repositorio son idénticos a lo publicado.
-- Todas las cifras fueron recalculadas por un verificador independiente y coincidieron.
-- Falta una comprobación: nadie abrió los artifacts después de la última publicación, así que el chequeo propio de la plataforma no corrió sobre la versión final.
+- Los dos tableros están publicados en GitHub Pages y se actualizan solos con cada subida a `main`. Direcciones en `11-como-se-publica.md` y en el README.
+- El repositorio está preparado para que lo continúe una persona no técnica a través de Claude Code: reglas en `CLAUDE.md`, guía en `10-primeros-pasos.md`.
+- Todas las cifras fueron recalculadas por un verificador independiente antes del traspaso y coincidieron.
+- Los artifacts privados de Claude donde nacieron los tableros (`07-publicacion-en-claude.md`) quedaron con la versión del 26/11 y ya no se actualizan.

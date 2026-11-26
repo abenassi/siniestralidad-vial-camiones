@@ -1,16 +1,36 @@
 # Siniestralidad vial y camiones
 
-Dos tableros de datos abiertos sobre muertes en siniestros viales, con foco en camiones y vehículos de trabajo.
+Dos tableros con datos públicos sobre muertes en siniestros viales, con foco en camiones y otros vehículos de trabajo. Están publicados en internet y se pueden abrir desde el celular.
 
-| | Tablero 1 | Tablero 2 |
+| | Qué muestra | Dónde verlo |
 |---|---|---|
-| Qué muestra | Muertes en siniestros viales en Argentina, 2017–2024, con filtros por vehículo, provincia, tipo de camino y más | Muertes en siniestros con camiones u ómnibus: Argentina frente a 19 países de América, 2008–2023 |
-| Fuente | Registro policial de muertes viales (SAT‑MV), Ministerio de Seguridad de la Nación | Certificados de defunción reunidos por la OMS y población del Banco Mundial |
-| Carpeta | `1-victimas-argentina/` | `2-comparacion-america/` |
+| **Tablero 1** | Muertes en siniestros viales en Argentina, 2017–2024. Se puede elegir provincia, vehículo, tipo de camino y más. | https://abenassi.github.io/siniestralidad-vial-camiones/argentina/ |
+| **Tablero 2** | Muertes en siniestros con camiones u ómnibus: Argentina frente a otros 19 países de América, 2008–2023. | https://abenassi.github.io/siniestralidad-vial-camiones/america/ |
 
-## Verlos
+La portada, con los dos juntos: https://abenassi.github.io/siniestralidad-vial-camiones/
 
-Descargá el repositorio y abrí con doble clic `ver-en-el-navegador.html` dentro de cada carpeta. Es el tablero completo en un solo archivo, con los datos adentro; funciona sin internet.
+## Cómo pedir un cambio
+
+No hace falta saber de programación. Los cambios se le piden a Claude, con tus palabras, y Claude se ocupa de todo lo demás.
+
+1. Abrí **Claude Code** en este proyecto. Si es la primera vez, seguí la [guía de primeros pasos](docs/10-primeros-pasos.md).
+2. Escribí lo que querés, como se lo pedirías a una persona.
+3. Claude hace el cambio, comprueba que nada se haya roto, lo publica y te avisa en un par de minutos con la dirección donde verlo.
+
+Ejemplos de pedidos:
+
+- «Cambiá el título del primer tablero por "Muertes en rutas y calles de Argentina"».
+- «En el tablero de América, explicá con una frase más simple qué quiere decir "país típico de la región"».
+- «En el celular, el gráfico de provincias se ve muy apretado. ¿Lo podés mejorar?».
+- «El párrafo de arriba del tablero de Argentina es muy largo. Hacelo más corto sin perder los números».
+- «No me gustó cómo quedó, volvé a como estaba antes».
+
+Cosas que conviene saber:
+
+- **Si algo no te gusta, se vuelve atrás.** Decile «volvé a como estaba» y lo deshace.
+- **Claude no te va a pedir permiso para publicar**, salvo en un caso: si tu pedido cambia cómo se calculan las cifras o saca una advertencia sobre los límites de los datos. Ahí primero te explica qué número cambiaría, de cuánto a cuánto, y espera tu sí.
+- **Si después de un cambio ves la versión vieja**, recargá la página.
+- **No sabés qué pedir:** preguntale «¿qué se puede mejorar?» y te propone opciones de la lista de pendientes.
 
 ## Lo que dicen los datos (noviembre de 2026)
 
@@ -19,38 +39,19 @@ Descargá el repositorio y abrí con doble clic `ver-en-el-navegador.html` dentr
 - Murieron 590 conductores de camión. En siniestros donde había un camión murieron 4.706 personas; dos de cada tres iban en moto, auto o a pie.
 - En 2022 Argentina tuvo 14,6 muertes en siniestros con camiones u ómnibus por millón de habitantes, un 37% menos que el país típico de la región (23,2). Colombia y Brasil la duplican con holgura.
 
-Las cifras tienen límites importantes, explicados dentro de cada tablero y en `docs/`: no hay dato de chofer profesional, son cantidades y no riesgo por kilómetro, y la comparación entre países es una estimación.
+Las cifras tienen límites importantes, explicados dentro de cada tablero: ninguna fuente anota si quien manejaba era chofer profesional, son cantidades y no riesgo por kilómetro, y la comparación entre países es una estimación.
 
-## Estructura
+## De dónde salen los datos
 
-```
-1-victimas-argentina/
-  tablero/                     código del tablero (index.html y cuatro scripts)
-  datos/                       CSV que lee el tablero
-  scripts/preparar_datos.py    baja la fuente original y regenera el CSV
-  ver-en-el-navegador.html     el tablero en un solo archivo (se genera)
-2-comparacion-america/         igual estructura
-herramientas/                  genera los ver-en-el-navegador.html
-pruebas/                       pruebas en navegador con Playwright
-revision/                      scripts de la auditoría previa al traspaso
-docs/                          contexto, fuentes, decisiones, historial y pendientes
-CLAUDE.md                      guía para agentes de Claude Code
-```
+- [Registro policial de muertes viales (SAT‑MV), Ministerio de Seguridad de la Nación](https://datos.gob.ar/dataset/seguridad-muertes-viales-sistema-alerta-temprana-estadisticas-criminales-republica-argentina)
+- [Certificados de defunción reunidos por la Organización Mundial de la Salud](https://www.who.int/data/data-collection-tools/who-mortality-database)
+- [Población, Banco Mundial](https://data.worldbank.org/indicator/SP.POP.TOTL)
+- [Estadística oficial de Estados Unidos sobre camiones, NHTSA 2022](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813588)
 
-## Trabajar en el repositorio
+Los datos pertenecen a sus fuentes. El repositorio todavía no tiene una licencia definida para el código.
 
-```bash
-python herramientas/armar_version_independiente.py   # después de tocar tablero/ o datos/
-cd pruebas && npm install && npm run instalar-navegador && npm run probar
-```
+## Para quien quiera lo técnico
 
-Para actualizar los datos, ver `docs/02-fuentes-de-datos.md`. Para entender por qué cada cosa es como es, empezar por `docs/00-indice.md`.
-
-## Fuentes
-
-- [SAT Muertes Viales, datos.gob.ar](https://datos.gob.ar/dataset/seguridad-muertes-viales-sistema-alerta-temprana-estadisticas-criminales-republica-argentina)
-- [WHO Mortality Database](https://www.who.int/data/data-collection-tools/who-mortality-database)
-- [Banco Mundial, población total](https://data.worldbank.org/indicator/SP.POP.TOTL)
-- [NHTSA, Traffic Safety Facts: Large Trucks 2022](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813588)
-
-Los datos pertenecen a sus fuentes. El repositorio todavía no tiene una licencia definida para el código (ver `docs/08-pendientes.md`).
+- [docs/11-como-se-publica.md](docs/11-como-se-publica.md): cómo está armado el repositorio, cómo se prueba y cómo se publica.
+- [docs/00-indice.md](docs/00-indice.md): el resto de la documentación (fuentes, decisiones de método, diseño, historial y pendientes).
+- [CLAUDE.md](CLAUDE.md): las reglas que sigue Claude al trabajar acá.

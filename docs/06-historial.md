@@ -23,6 +23,13 @@ Se armó un arnés con Chromium para renderizar los tableros a 1280 px, 400 px t
 
 **26/11/2026. Traspaso.** Se armó este repositorio.
 
+**26/11/2026, noche. Publicación en GitHub Pages y preparación para una persona no técnica.**
+
+- Se publicaron los dos tableros y una portada en GitHub Pages, con una acción que regenera, prueba y publica en cada subida a `main`.
+- `pruebas/probar.sh` no fallaba nunca, aunque encontrara errores: imprimía un JSON y terminaba bien. Se agregó `veredicto.mjs`, que decide, y `verificar-sitio.mjs`, que abre el sitio tal como se publica.
+- Se reescribieron `CLAUDE.md` y el README para el nuevo modo de trabajo (una sola rama, el agente sube sin pedir permiso, prueba antes y verifica después) y se agregaron la guía de primeros pasos y los permisos preaprobados de Claude Code.
+- Ninguna cifra cambió.
+
 ## Qué encontró la revisión
 
 ### Datos y método

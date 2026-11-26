@@ -1,8 +1,18 @@
 # Cómo funcionan y se publican dentro de Claude
 
-Los tableros están publicados como **artifacts de tipo «Data»** (tableros) en claude.ai. Este documento explica esa plataforma tal como se la usó en noviembre de 2026. Puede haber cambiado: antes de republicar, releer las instrucciones que da la propia herramienta.
+**Desde el 26/11/2026 los tableros se publican en GitHub Pages**, no en Claude:
 
-## Dónde están
+| | Dirección |
+|---|---|
+| Portada | https://abenassi.github.io/siniestralidad-vial-camiones/ |
+| Tablero 1, Argentina | https://abenassi.github.io/siniestralidad-vial-camiones/argentina/ |
+| Tablero 2, América | https://abenassi.github.io/siniestralidad-vial-camiones/america/ |
+
+Cómo funciona esa publicación está en `11-como-se-publica.md`. Este documento queda como referencia de la plataforma donde nacieron los tableros (artifacts de tipo «Data» de claude.ai, tal como se la usó en noviembre de 2026), porque el código todavía sigue sus reglas: el objeto `dash`, un solo escritor por parte y las marcas de procedencia.
+
+Los artifacts de Claude siguen existiendo con la versión del 26/11/2026 y **ya no se actualizan**: lo que cambie en el repositorio solo se ve en las direcciones de arriba. Qué hacer con ellos (dejarlos, borrarlos) es una decisión pendiente del dueño del proyecto.
+
+## Dónde están los artifacts de Claude
 
 | Tablero | Dirección | Identificador |
 |---|---|---|
@@ -74,15 +84,7 @@ Dos limitaciones prácticas:
 
 ## Publicar desde este repositorio
 
-**No está resuelto y no se probó.** No se sabe si un agente de Claude Code en una computadora tiene acceso a las herramientas de artifacts de claude.ai.
-
-Opciones, de más simple a más trabajosa:
-
-1. **Hosting estático.** `ver-en-el-navegador.html` es el tablero completo y no depende de Claude. Publicarlo con GitHub Pages da un link público que se abre sin cuenta. Es lo más directo si el objetivo es compartir.
-2. **Republicar los artifacts desde una conversación de claude.ai**, pasándole los archivos de `tablero/` y `datos/`. Mantiene las direcciones actuales.
-3. **Averiguar si Claude Code puede escribir artifacts** con algún conector, y automatizarlo.
-
-Si se elige la primera, conviene decidir si los artifacts de Claude se dejan de mantener, para no tener dos versiones distintas circulando.
+**Decidido el 26/11/2026: hosting estático en GitHub Pages**, con una acción que prueba y publica en cada subida a `main` (ver `11-como-se-publica.md`). Las otras opciones que se evaluaron, republicar los artifacts a mano desde una conversación de claude.ai o automatizarlo con algún conector, quedaron descartadas: nunca se supo si un agente de Claude Code podía escribir artifacts.
 
 ## La versión independiente
 
@@ -93,3 +95,5 @@ Si se elige la primera, conviene decidir si los artifacts de Claude se dejan de 
 Diferencias con la plataforma: no tiene panel de fuentes ni marcas de procedencia interactivas, usa una paleta de 8 colores propia, y los estados de carga no existen (los datos ya están adentro).
 
 `pruebas/render.mjs` usa un `dash` simulado parecido para correr la página en Chromium. Si cambia la API que usa el código, hay que actualizar los dos.
+
+Para publicarla, `herramientas/armar_sitio.py` la copia a `_sitio/argentina/` y `_sitio/america/` y le agrega el enlace a la portada.

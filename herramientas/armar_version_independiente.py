@@ -13,7 +13,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 TABLEROS = {
     "1-victimas-argentina": {
-        "titulo": "Muertes en siniestros viales en Argentina, 2017–2024",
+        "titulo": "Muertes en rutas y calles de Argentina, 2017–2024",
         "datos": {"victimas": "victimas_fatales_sat_2017_2024.csv"},
         "inicial": {"anio_desde": 2017, "anio_hasta": 2024, "provincias": [], "veh_hecho": [], "veh_victima": [], "rol": [],
                     "via": [], "tipo": [], "clima": [], "sexo": "", "edad_desde": "", "edad_hasta": "", "franja": ""},

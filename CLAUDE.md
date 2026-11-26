@@ -58,4 +58,4 @@ Estas decisiones salieron de una auditoría y están explicadas en `docs/`. Si u
 
 ## Tareas
 
-Los pendientes están en `docs/08-pendientes.md`, escritos como tickets. El dueño del proyecto gestiona su trabajo en Trello y suele pedir que lo decidido termine en tickets concretos.
+Los tickets se gestionan en Trello: https://trello.com/b/wN4f9HpG/siniestralidad-vial-y-camiones (columnas Inbox, Developing Requirement, To Do, In Progress, Review / Needs Human Input, Done). Tomá trabajo de «To Do»; lo que necesite una decisión o una revisión humana va a «Review / Needs Human Input» con un comentario que diga qué se necesita. `docs/08-pendientes.md` tiene los mismos tickets con su código (A1, B3…). Lo que se decida en una conversación tiene que terminar en un ticket concreto.

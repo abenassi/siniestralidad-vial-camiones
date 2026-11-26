@@ -2,6 +2,8 @@
 
 Escritos como tickets: cada uno tiene qué hacer, por qué, y cómo saber que está terminado. El orden dentro de cada grupo es la prioridad sugerida. Ninguno fue pedido explícitamente por el dueño del proyecto todavía: son los que quedaron abiertos en la conversación. Conviene que él los priorice antes de empezar.
 
+**El tablero de trabajo es Trello:** https://trello.com/b/wN4f9HpG/siniestralidad-vial-y-camiones (privado). Cada ticket de este documento tiene su tarjeta con el mismo código. Al 26/11/2026: A3 y A5 están en «To Do»; A1, A2 y A4 esperan a una persona en «Review / Needs Human Input»; los grupos B y C están en «Inbox» sin priorizar. Si este documento y Trello difieren, vale Trello.
+
 ## A. Cierre del traspaso
 
 ### A1. Abrir los dos artifacts publicados y confirmar el chequeo de la plataforma

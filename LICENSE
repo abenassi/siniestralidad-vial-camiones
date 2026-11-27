@@ -20,10 +20,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
----
-
-Esta licencia cubre el código y los textos propios del repositorio. Los datos
-de las carpetas datos/ provienen de fuentes públicas (Ministerio de Seguridad de
-la Nación, Organización Mundial de la Salud, Banco Mundial) y se rigen por los
-términos de cada fuente. herramientas/d3.min.js es d3 (licencia ISC,
-https://github.com/d3/d3).

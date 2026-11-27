@@ -49,7 +49,7 @@ Las cifras tienen límites importantes, explicados dentro de cada tablero: ningu
 - [Población, Banco Mundial](https://data.worldbank.org/indicator/SP.POP.TOTL)
 - [Estadística oficial de Estados Unidos sobre camiones, 2022](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813588)
 
-El código y los textos de este proyecto se pueden usar, copiar y modificar libremente, con la [licencia MIT](LICENSE). Los datos pertenecen a sus fuentes.
+El código y los textos de este proyecto se pueden usar, copiar y modificar libremente, con la [licencia MIT](LICENSE). Los datos de las carpetas `datos/` pertenecen a sus fuentes y se rigen por sus términos. La copia de d3 incluida en `herramientas/` tiene su propia licencia (ISC).
 
 ## Para quien quiera lo técnico
 

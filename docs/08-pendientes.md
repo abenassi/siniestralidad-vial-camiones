@@ -7,6 +7,7 @@ Escritos como tickets: cada uno tiene qué hacer, por qué, y cómo saber que es
 ## Resueltos
 
 - **A2. Dónde viven los tableros** (26/11/2026): GitHub Pages. Direcciones en `11-como-se-publica.md`.
+- **A4. Licencia** (27/11/2026): MIT para el código y los textos propios (`LICENSE`); los datos se rigen por los términos de cada fuente.
 - **A5. Integración continua** (26/11/2026): la acción `Probar y publicar` corre las pruebas en cada subida a `main` y solo publica si pasan. De paso se corrigió que `pruebas/probar.sh` terminaba bien aunque encontrara errores.
 
 ## A. Cierre del traspaso
@@ -20,9 +21,6 @@ Escritos como tickets: cada uno tiene qué hacer, por qué, y cómo saber que es
 **Por qué.** `preparar_datos.py` se verificó con los archivos ya descargados; la descarga dentro del script nunca se corrió. Las direcciones de la OMS llevan un parámetro de versión que cambia.
 **Qué.** Correr ambos scripts en limpio. Arreglar lo que falle.
 **Listo cuando.** Los dos regeneran CSV idénticos a los del repositorio (o las diferencias se explican por datos nuevos).
-
-### A4. Elegir una licencia
-**Qué.** Agregar `LICENSE` para el código y aclarar en el README que los datos son de sus fuentes.
 
 ### A6. Probar la guía de primeros pasos con la persona real
 **Por qué.** `10-primeros-pasos.md` se escribió sin poder probarla en una computadora con Windows o Mac de alguien no técnico.

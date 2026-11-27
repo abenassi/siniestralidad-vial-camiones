@@ -49,11 +49,10 @@ Las cifras tienen límites importantes, explicados dentro de cada tablero: ningu
 - [Población, Banco Mundial](https://data.worldbank.org/indicator/SP.POP.TOTL)
 - [Estadística oficial de Estados Unidos sobre camiones, 2022](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813588)
 
-Los datos pertenecen a sus fuentes.
+El código y los textos de este proyecto se pueden usar, copiar y modificar libremente, con la [licencia MIT](LICENSE). Los datos pertenecen a sus fuentes.
 
 ## Para quien quiera lo técnico
 
 - [docs/11-como-se-publica.md](docs/11-como-se-publica.md): cómo está armado el repositorio, cómo se prueba y cómo se publica.
 - [docs/00-indice.md](docs/00-indice.md): el resto de la documentación (fuentes, decisiones de método, diseño, historial y pendientes).
 - [CLAUDE.md](CLAUDE.md): las reglas que sigue Claude al trabajar acá.
-- El repositorio todavía no tiene una licencia definida para el código.

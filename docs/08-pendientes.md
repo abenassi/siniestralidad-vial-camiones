@@ -8,6 +8,7 @@ Escritos como tickets: cada uno tiene qué hacer, por qué, y cómo saber que es
 
 - **A2. Dónde viven los tableros** (26/11/2026): GitHub Pages. Direcciones en `11-como-se-publica.md`.
 - **A4. Licencia** (27/11/2026): MIT para el código y los textos propios (`LICENSE`); los datos se rigen por los términos de cada fuente.
+- **A9. Herramienta para continuar el proyecto** (28/11/2026): solo Claude Code, con plan pago de Claude. Se evaluó Jules de Google (gratis, 15 tareas por día, pero entrega cada cambio como rama o pull request y lee `AGENTS.md`) y se descartó; Codex Free no incluye su parte en la nube, Gemini CLI ya no tiene uso gratuito individual y el agente en la nube de Copilot es pago.
 - **A5. Integración continua** (26/11/2026): la acción `Probar y publicar` corre las pruebas en cada subida a `main` y solo publica si pasan. De paso se corrigió que `pruebas/probar.sh` terminaba bien aunque encontrara errores.
 
 ## A. Cierre del traspaso
